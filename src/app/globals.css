@@ -1,26 +1,278 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Wedding Theme Tokens (matched to kurlyacha-shree atmospheric palette)
+ * ---------------------------------------------------------------------
+ * [BACKGROUND], [PRIMARY], and [ACCENT] tokens adapt via [data-theme="dark" | "light"]
+ * and prefers-color-scheme.
+ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* [BACKGROUND] Deep plum-obsidian canvas and radial mesh stops */
+  --color-wedding-background: #090206;
+  --color-wedding-surface: rgba(255, 255, 255, 0.05);
+
+  /* [PRIMARY] Main typography, headings, and primary button fill */
+  --color-wedding-primary: #ffffff;
+  --color-wedding-primary-foreground: #090206;
+
+  /* [ACCENT] Warm gold for rules, monogram trim, focus rings, and highlights */
+  --color-wedding-accent: #fde68a;
+  --color-wedding-accent-soft: rgba(245, 158, 11, 0.15);
+
+  /* kurlyacha-shree atmospheric mesh gradients */
+  --mesh-radial-1: rgba(225, 29, 100, 0.28);
+  --mesh-radial-2: rgba(245, 158, 11, 0.15);
+  --mesh-radial-3: rgba(194, 24, 91, 0.18);
+
+  /* Supporting neutral & control tokens */
+  --color-wedding-muted: rgba(254, 205, 211, 0.75);
+  --color-wedding-border: rgba(244, 63, 94, 0.25);
+  --color-wedding-error: #f97066;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* [BACKGROUND] Warm ivory-peach canvas and radial mesh stops */
+  --color-wedding-background: #fcf6f0;
+  --color-wedding-surface: rgba(255, 255, 255, 0.85);
+
+  /* [PRIMARY] Light mode typography, headings, and primary button fill */
+  --color-wedding-primary: #1c050f;
+  --color-wedding-primary-foreground: #fcf6f0;
+
+  /* [ACCENT] Light mode amber-gold highlights */
+  --color-wedding-accent: #d97706;
+  --color-wedding-accent-soft: rgba(245, 158, 11, 0.18);
+
+  /* kurlyacha-shree atmospheric mesh gradients (light mode) */
+  --mesh-radial-1: rgba(244, 63, 94, 0.15);
+  --mesh-radial-2: rgba(245, 158, 11, 0.18);
+  --mesh-radial-3: rgba(251, 146, 60, 0.12);
+
+  /* Supporting neutral & control tokens */
+  --color-wedding-muted: #701a34;
+  --color-wedding-border: rgba(225, 29, 72, 0.22);
+  --color-wedding-error: #b42318;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-wedding-background);
+  --color-surface: var(--color-wedding-surface);
+  --color-primary: var(--color-wedding-primary);
+  --color-primary-foreground: var(--color-wedding-primary-foreground);
+  --color-accent: var(--color-wedding-accent);
+  --color-accent-soft: var(--color-wedding-accent-soft);
+  --color-muted: var(--color-wedding-muted);
+  --color-border: var(--color-wedding-border);
+  --color-error: var(--color-wedding-error);
+
+  --font-serif: var(--font-heading), var(--font-teko), Georgia, Cambria,
+    "Times New Roman", serif;
+  --font-sans: var(--font-body), var(--font-teko), -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Use Teko across all Marathi UI text */
+html[lang="mr"] {
+  --font-serif: var(--font-teko), system-ui, sans-serif;
+  --font-sans: var(--font-teko), system-ui, sans-serif;
+}
+
+[lang="mr"],
+html[lang="mr"] body,
+html[lang="mr"] .font-serif,
+html[lang="mr"] .font-sans {
+  font-family: var(--font-teko), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-wedding-background);
+  color: var(--color-wedding-primary);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Atmospheric Interactive Mesh (matched from kurlyacha-shree) */
+.bg-mesh {
+  background:
+    radial-gradient(circle at 50% 38%, var(--mesh-radial-1) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, var(--mesh-radial-2) 0%, transparent 50%),
+    radial-gradient(circle at 20% 70%, var(--mesh-radial-3) 0%, transparent 50%),
+    var(--color-wedding-background);
+  transition: background 0.4s ease;
+}
+
+/* Theme Switcher Button */
+.theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+:root[data-theme="light"] .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  box-shadow: 0 4px 20px rgba(136, 19, 55, 0.12);
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+}
+
+/* Floating Breathing Motion & Logo Glow */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.logo-glow {
+  filter: drop-shadow(0 0 25px rgba(225, 29, 72, 0.4))
+    drop-shadow(0 0 10px rgba(254, 240, 138, 0.18));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* Deep Sindoor / Maroon calligraphy styling for Light Mode (matching kurlyacha-shree) */
+:root[data-theme="light"] .logo-glow {
+  filter: sepia(1) saturate(5) hue-rotate(295deg) brightness(0.28) contrast(1.15)
+    drop-shadow(0 0 20px rgba(225, 29, 72, 0.25));
+}
+
+/* Ornamental flanking accent lines (matched from kurlyacha-shree) */
+.mandal-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.85) 100%);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.mandal-line-right {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.85) 0%, transparent 100%);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+:root[data-theme="light"] .mandal-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(180, 83, 9, 0.85) 100%);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .mandal-line-right {
+  background: linear-gradient(90deg, rgba(180, 83, 9, 0.85) 0%, transparent 100%);
+  box-shadow: none;
+}
+
+/* Golden & White Shimmer Text (Dark Mode) / Royal Crimson & Gold (Light Mode) */
+@keyframes shimmerText {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-text {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #fef08a 25%,
+    #f59e0b 50%,
+    #fef08a 75%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmerText 4s linear infinite;
+}
+
+:root[data-theme="light"] .shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #881337 0%,
+    #d97706 30%,
+    #e11d48 50%,
+    #d97706 70%,
+    #881337 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmerText 4s linear infinite;
+}
+
+/* Subtle entrance animations — automatically disabled for prefers-reduced-motion */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  opacity: 0;
+  animation: fadeRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-delay-3 {
+  animation-delay: 240ms;
+}
+
+.animate-delay-4 {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .bg-mesh,
+  .theme-toggle-btn,
+  .logo-glow {
+    transition: none;
+  }
+
+  .animate-float,
+  .animate-fade-rise,
+  .shimmer-text {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }

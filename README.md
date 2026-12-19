@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shweta & Sanket — Wedding Website (#Shanket)
 
-## Getting Started
+A mobile-first "Coming Soon" wedding website built with Next.js (App Router), TypeScript, and Tailwind CSS, designed for guests opening the link from WhatsApp and ready to grow into full `/schedule`, `/rsvp`, and `/gallery` pages later.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework:** Next.js (App Router) + TypeScript
+- **Styling:** Tailwind CSS v4 with CSS variable theme tokens (`prefers-color-scheme` light & dark modes)
+- **Fonts:** `Cormorant Garamond` (heading serif), `Poppins` (body sans), and `Teko` (Marathi text) via `next/font/google`
+- **Languages:** English (`en`) and Marathi (`mr`) selector (`LanguageSwitcher`) backed by `src/config/wedding.ts` (`?lang=mr` supported)
+- **Social Sharing & Icons:** Dynamic `ImageResponse` Open Graph (`src/app/opengraph-image.tsx`), Twitter (`src/app/twitter-image.tsx`), and monogram favicon/Apple icons (`src/app/icon.png`, `src/app/apple-icon.png`)
+- **Deploy Target:** Vercel
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── api/notify/route.ts    # POST endpoint validating name + WhatsApp/email
+│   ├── apple-icon.png         # 180x180 monogram touch icon
+│   ├── globals.css            # Theme tokens ([BACKGROUND], [PRIMARY], [ACCENT]) & animations
+│   ├── icon.png               # 512x512 monogram favicon
+│   ├── layout.tsx             # Fonts, metadata, viewport, canonical URL
+│   ├── opengraph-image.tsx    # 1200x630 Open Graph preview image
+│   ├── page.tsx               # Single "/" coming-soon route
+│   └── twitter-image.tsx      # 1200x630 Twitter card preview image
+├── components/
+│   ├── Footer.tsx             # Minimal footer with #Shanket
+│   ├── Hero.tsx               # Full-screen hero + monogram + Coming Soon copy
+│   ├── LanguageProvider.tsx   # English / Marathi locale state & persistence
+│   ├── LanguageSwitcher.tsx   # English / मराठी toggle
+│   ├── Monogram.tsx           # Placeholder monogram SVG reading weddingConfig
+│   ├── NotifyForm.tsx         # Guest notify form with thank-you state
+│   ├── ThemeProvider.tsx      # Light / Dark mode state & persistence
+│   └── ThemeSwitcher.tsx      # Light / Dark mode toggle
+├── config/
+│   └── wedding.ts             # Single source of truth (EN & MR copy, dates, venue, flags, SEO)
+└── lib/
+    ├── social-image.tsx       # Shared 1200x630 ImageResponse renderer
+    └── validation.ts          # Shared client + server validation for notify form
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Copy `.env.example` to `.env.local` and fill in your values when ready:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Run the development server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Verify linting and a production build:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm run lint
+   npm run build
+   ```
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. In **Project Settings → Environment Variables**, add:
+   - `NEXT_PUBLIC_SITE_URL` — your production domain (e.g. `https://shanket.wedding`)
+   - `GOOGLE_SHEETS_WEBHOOK_URL` *(optional)* — your Google Apps Script / webhook endpoint once connected
+4. Click **Deploy**. Vercel automatically detects Next.js and builds with zero extra configuration.
+
+---
+
+## What to Fill In Before Launch
+
+- **1. Color Palette (`src/app/globals.css`)**
+  Replace the placeholder `[BACKGROUND]`, `[PRIMARY]`, and `[ACCENT]` CSS variables for both light mode (`:root`) and dark mode (`@media (prefers-color-scheme: dark)`), plus `themeColor` in `src/app/layout.tsx` if your canvas color changes.
+- **2. Monogram (`src/components/Monogram.tsx`, `src/app/icon.tsx`, `src/app/apple-icon.tsx`)**
+  The site currently uses a placeholder `S & S` emblem reading from `weddingConfig.monogram`. Swap the SVG in `src/components/Monogram.tsx` (and update `icon.tsx` / `apple-icon.tsx` / `src/lib/social-image.tsx`) once your custom wedding monogram is finalized.
+- **3. Notify Storage (`src/app/api/notify/route.ts`)**
+  Currently validates submissions and logs them to the server console unless `GOOGLE_SHEETS_WEBHOOK_URL` is set. Connect a Google Sheet (via Apps Script Web App or the Google Sheets API), Supabase, Airtable, or Resend at the `TODO` in `src/app/api/notify/route.ts`.
+- **4. Domain & Canonical URL (`src/config/wedding.ts` & `.env.local` / Vercel)**
+  Set `NEXT_PUBLIC_SITE_URL` in Vercel (or update `DEFAULT_SITE_URL` in `src/config/wedding.ts`) so `metadataBase`, `<link rel="canonical">`, and Open Graph URLs resolve to your real domain for WhatsApp link previews.
+- **5. Confirmed Date & Venue (`src/config/wedding.ts`)**
+  When dates and venue are locked in, updating `exactDate` (e.g. `"2027-03-14"`), `venue`, and feature flags (`showCountdown`, `showVenue`) in `src/config/wedding.ts` updates the site in one edit.

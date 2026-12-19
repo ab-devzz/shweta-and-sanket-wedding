@@ -25,12 +25,14 @@ src/
 │   ├── page.tsx               # Single "/" coming-soon route
 │   └── twitter-image.tsx      # 1200x630 Twitter card preview image
 ├── components/
+│   ├── Background.tsx         # Atmospheric gradient mesh & particle backdrop
+│   ├── BackgroundMusic.tsx    # Looping background music player with mute toggle
 │   ├── Footer.tsx             # Minimal footer with #Shanket
 │   ├── Hero.tsx               # Full-screen hero + monogram + Coming Soon copy
 │   ├── LanguageProvider.tsx   # English / Marathi locale state & persistence
 │   ├── LanguageSwitcher.tsx   # English / मराठी toggle
-│   ├── Monogram.tsx           # Placeholder monogram SVG reading weddingConfig
 │   ├── NotifyForm.tsx         # Guest notify form with thank-you state
+│   ├── ParticleCanvas.tsx     # Interactive golden/crimson canvas sparkles
 │   ├── ThemeProvider.tsx      # Light / Dark mode state & persistence
 │   └── ThemeSwitcher.tsx      # Light / Dark mode toggle
 ├── config/

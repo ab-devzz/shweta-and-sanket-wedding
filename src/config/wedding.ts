@@ -34,6 +34,10 @@ export interface LocalizedWeddingContent {
     themeSwitcherLabel: string;
     lightModeLabel: string;
     darkModeLabel: string;
+    musicPlayLabel: string;
+    musicMuteLabel: string;
+    enterPrompt: string;
+    enterWithoutSoundLabel: string;
   };
   /** Localized validation and API feedback messages */
   validation: {
@@ -89,6 +93,14 @@ export interface WeddingConfig {
   copy: LocalizedWeddingContent["copy"];
   /** Language-specific content (English and Marathi only) */
   locales: Record<SupportedLocale, LocalizedWeddingContent>;
+  /** Background music configuration */
+  music: {
+    enabled: boolean;
+    /** Path in public/ (e.g. "/audio/wedding-theme.m4a" or ".mp3") */
+    src: string;
+    /** Target playback volume from 0 to 1 */
+    volume: number;
+  };
   /** SEO & canonical domain configuration */
   seo: {
     /**
@@ -137,6 +149,10 @@ const englishContent: LocalizedWeddingContent = {
     themeSwitcherLabel: "Color theme",
     lightModeLabel: "Light",
     darkModeLabel: "Dark",
+    musicPlayLabel: "Play music",
+    musicMuteLabel: "Mute",
+    enterPrompt: "Tap anywhere to begin",
+    enterWithoutSoundLabel: "Continue without sound",
   },
   validation: {
     nameRequired: "Please enter your name.",
@@ -179,6 +195,10 @@ const marathiContent: LocalizedWeddingContent = {
     themeSwitcherLabel: "रंग थीम",
     lightModeLabel: "लाइट",
     darkModeLabel: "डार्क",
+    musicPlayLabel: "संगीत",
+    musicMuteLabel: "म्यूट",
+    enterPrompt: "सुरू करण्यासाठी टॅप करा",
+    enterWithoutSoundLabel: "संगीताशिवाय पुढे जा",
   },
   validation: {
     nameRequired: "कृपया तुमचे नाव लिहा.",
@@ -220,6 +240,11 @@ export const weddingConfig: WeddingConfig = {
   locales: {
     en: englishContent,
     mr: marathiContent,
+  },
+  music: {
+    enabled: true,
+    src: "/audio/wedding-theme.mp3",
+    volume: 0.45,
   },
   seo: {
     siteUrl: DEFAULT_SITE_URL,

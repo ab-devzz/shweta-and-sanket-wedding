@@ -1,4 +1,5 @@
 import { Background } from "@/components/Background";
+import { MusicProvider } from "@/components/BackgroundMusic";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { LanguageProvider } from "@/components/LanguageProvider";
@@ -9,12 +10,14 @@ export default function HomePage() {
     <ThemeProvider>
       <LanguageProvider>
         <Background />
-        <div className="relative z-10 flex min-h-dvh flex-col">
-          <main className="flex flex-1 flex-col">
-            <Hero />
-          </main>
-          <Footer />
-        </div>
+        <MusicProvider>
+          <div className="relative z-10 flex min-h-dvh flex-col">
+            <main className="flex flex-1 flex-col">
+              <Hero />
+            </main>
+            <Footer />
+          </div>
+        </MusicProvider>
       </LanguageProvider>
     </ThemeProvider>
   );

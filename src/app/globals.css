@@ -143,8 +143,8 @@ body {
   }
 }
 
-.animate-float {
-  animation: float 4.5s ease-in-out infinite;
+[data-revealed="true"] .animate-float {
+  animation: float 4.5s ease-in-out 1.6s infinite;
 }
 
 .logo-glow {
@@ -223,11 +223,86 @@ body {
   animation: shimmerText 4s linear infinite;
 }
 
-/* Subtle entrance animations — automatically disabled for prefers-reduced-motion */
+/* First-load ceremonial reveal choreography */
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(14px);
+    filter: blur(8px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes haloBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+@keyframes lineUnfurl {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Gate stage until background audio starts (or user taps to enter) */
+.reveal-stage[data-revealed="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reveal-stage[data-revealed="true"] {
+  opacity: 1;
+}
+
+.reveal-stage[data-revealed="true"] .animate-logo-reveal {
+  opacity: 0;
+  animation: logoReveal 1.45s cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+
+.reveal-stage[data-revealed="true"] .animate-halo-bloom {
+  opacity: 0;
+  animation: haloBloom 1.8s cubic-bezier(0.22, 1, 0.36, 1) 250ms forwards;
+}
+
+.reveal-stage[data-revealed="true"] .animate-line-unfurl-left {
+  opacity: 0;
+  transform-origin: right center;
+  animation: lineUnfurl 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1250ms forwards;
+}
+
+.reveal-stage[data-revealed="true"] .animate-line-unfurl-right {
+  opacity: 0;
+  transform-origin: left center;
+  animation: lineUnfurl 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1250ms forwards;
+}
+
 @keyframes fadeRise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -235,25 +310,47 @@ body {
   }
 }
 
-.animate-fade-rise {
+.reveal-stage[data-revealed="true"] .animate-fade-rise {
   opacity: 0;
-  animation: fadeRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.animate-delay-1 {
-  animation-delay: 80ms;
+.reveal-stage[data-revealed="true"] .animate-delay-1 {
+  animation-delay: 1150ms;
 }
 
-.animate-delay-2 {
-  animation-delay: 160ms;
+.reveal-stage[data-revealed="true"] .animate-delay-2 {
+  animation-delay: 1750ms;
 }
 
-.animate-delay-3 {
-  animation-delay: 240ms;
+.reveal-stage[data-revealed="true"] .animate-delay-3 {
+  animation-delay: 2250ms;
 }
 
-.animate-delay-4 {
-  animation-delay: 320ms;
+.reveal-stage[data-revealed="true"] .animate-delay-4 {
+  animation-delay: 2650ms;
+}
+
+@keyframes musicBar {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.music-bar {
+  transform-origin: bottom center;
+  animation: musicBar 0.9s ease-in-out infinite;
+}
+
+.music-bar-2 {
+  animation-delay: 0.2s;
+}
+
+.music-bar-3 {
+  animation-delay: 0.4s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,11 +365,17 @@ body {
     transition: none;
   }
 
-  .animate-float,
-  .animate-fade-rise,
+  .reveal-stage[data-revealed="true"] .animate-float,
+  .reveal-stage[data-revealed="true"] .animate-logo-reveal,
+  .reveal-stage[data-revealed="true"] .animate-halo-bloom,
+  .reveal-stage[data-revealed="true"] .animate-line-unfurl-left,
+  .reveal-stage[data-revealed="true"] .animate-line-unfurl-right,
+  .reveal-stage[data-revealed="true"] .animate-fade-rise,
+  .music-bar,
   .shimmer-text {
     opacity: 1;
     transform: none;
+    filter: none;
     animation: none;
   }
 }

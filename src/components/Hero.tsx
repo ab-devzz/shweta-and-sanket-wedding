@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import logoImg from "../../public/logo.png";
+import { BackgroundMusic } from "./BackgroundMusic";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
@@ -14,16 +15,28 @@ export function Hero() {
       aria-labelledby="couple-heading"
       className="relative z-10 flex flex-1 flex-col items-center justify-between px-4 pt-4 pb-6 sm:px-6 sm:py-6"
     >
-      {/* Top Bar: Language & Theme Switchers */}
-      <header className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-2.5">
+      {/* Top Bar: Language, Music & Theme Switchers (fade in after opening reveal) */}
+      <header className="animate-fade-rise animate-delay-4 mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-2.5">
         <LanguageSwitcher />
-        <ThemeSwitcher />
+        <div className="flex items-center gap-2">
+          <BackgroundMusic />
+          <ThemeSwitcher />
+        </div>
       </header>
 
       {/* Center Monogram + Title + Coming Soon + Description */}
       <div className="mx-auto my-auto flex w-full max-w-xl flex-col items-center py-4 text-center">
-        <div className="animate-fade-rise">
-          <div className="animate-float flex items-center justify-center">
+        {/* Act 1: Ceremonial Logo Bloom Reveal */}
+        <div className="animate-logo-reveal relative flex items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="animate-halo-bloom pointer-events-none absolute h-44 w-44 rounded-full blur-2xl sm:h-56 sm:w-56"
+            style={{
+              background:
+                "radial-gradient(circle, var(--color-wedding-accent-soft) 0%, transparent 70%)",
+            }}
+          />
+          <div className="animate-float relative flex items-center justify-center">
             <Image
               src={logoImg}
               alt={content.monogramAlt}
@@ -33,35 +46,39 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Couple Title with ornamental flanking gold lines */}
-        <div className="animate-fade-rise animate-delay-1 mt-5 flex w-full items-center justify-center gap-3 sm:mt-6 sm:gap-4">
+        {/* Act 2: Couple Title with Unfurling Ornamental Gold Lines */}
+        <div className="mt-5 flex w-full items-center justify-center gap-3 sm:mt-6 sm:gap-4">
           <span
             aria-hidden="true"
-            className="mandal-line-left h-[1.5px] w-8 shrink-0 rounded-full sm:w-14"
+            className="animate-line-unfurl-left mandal-line-left h-[1.5px] w-8 shrink-0 rounded-full sm:w-14"
           />
-          <h1
-            id="couple-heading"
-            className={`font-serif font-bold ${
-              locale === "mr"
-                ? "text-4xl tracking-normal sm:text-5xl"
-                : "text-3xl tracking-wide sm:text-4xl"
-            }`}
-          >
-            <span
-              className={`shimmer-text ${
-                locale === "mr" ? "pt-3 pb-0 leading-[1.12]" : "py-1 leading-snug"
+          <div className="animate-fade-rise animate-delay-1">
+            <h1
+              id="couple-heading"
+              className={`font-serif font-bold ${
+                locale === "mr"
+                  ? "text-4xl tracking-normal sm:text-5xl"
+                  : "text-3xl tracking-wide sm:text-4xl"
               }`}
             >
-              {content.displayNames}
-            </span>
-          </h1>
+              <span
+                className={`shimmer-text ${
+                  locale === "mr"
+                    ? "pt-3 pb-0 leading-[1.12]"
+                    : "py-1 leading-snug"
+                }`}
+              >
+                {content.displayNames}
+              </span>
+            </h1>
+          </div>
           <span
             aria-hidden="true"
-            className="mandal-line-right h-[1.5px] w-8 shrink-0 rounded-full sm:w-14"
+            className="animate-line-unfurl-right mandal-line-right h-[1.5px] w-8 shrink-0 rounded-full sm:w-14"
           />
         </div>
 
-        {/* Shimmering Coming Soon Title (replicated from kurlyacha-shree) */}
+        {/* Act 3: Shimmering Coming Soon Title */}
         <div
           className={`animate-fade-rise animate-delay-2 ${
             locale === "mr" ? "mt-0.5 sm:mt-1" : "mt-2 sm:mt-3"
@@ -78,7 +95,7 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Description */}
+        {/* Act 4: Description */}
         <p
           className={`animate-fade-rise animate-delay-3 max-w-md px-2 leading-relaxed text-muted ${
             locale === "mr"
